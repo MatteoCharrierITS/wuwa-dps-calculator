@@ -1,0 +1,499 @@
+{
+  "schema_version": 1,
+  "id": "carlotta",
+  "defaults": {
+    "attribute": "glacio",
+    "damage_type": "skill_dmg"
+  },
+
+  "level_sets": {
+    "basic": 10,
+    "skill": 10,
+    "forte": 10,
+    "intro": 10,
+    "lib": 10
+  },
+
+  "actions": {
+    "intro_wintertime_aria": {
+      "kind": "intro",
+      "tags": ["INTRO", "GLACIO", "SKILL_DMG"],
+      "cooldown_ms": 0,
+      "duration_ms": 900,
+      "hit_segments": [
+        {
+          "name": "Intro - Shot",
+          "offset_ms": 200,
+          "repeat": 1,
+          "mv_by_level": {
+            "1": 0.90,
+            "2": 0.9738,
+            "3": 1.0476,
+            "4": 1.151,
+            "5": 1.2248,
+            "6": 1.3096,
+            "7": 1.4277,
+            "8": 1.5458,
+            "9": 1.6639,
+            "10": 1.7893
+          }
+        },
+        {
+          "name": "Intro - Follow-up",
+          "offset_ms": 350,
+          "repeat": 2,
+          "mv_by_level": {
+            "1": 0.30,
+            "2": 0.3246,
+            "3": 0.3492,
+            "4": 0.3837,
+            "5": 0.4083,
+            "6": 0.4366,
+            "7": 0.4759,
+            "8": 0.5153,
+            "9": 0.5547,
+            "10": 0.5965
+          }
+        }
+      ],
+      "resource_gains": [
+        { "resource_id": "moldable_crystals", "amount": 3 },
+        { "resource_id": "substance", "amount": 30 }
+      ]
+    },
+
+    "basic_stage_1": {
+      "kind": "basic",
+      "tags": ["BASIC", "GLACIO", "SKILL_DMG"],
+      "cooldown_ms": 0,
+      "duration_ms": 600,
+      "hit_segments": [
+        {
+          "name": "Basic Attack Stage 1",
+          "offset_ms": 200,
+          "repeat": 1,
+          "mv_by_level": {
+            "1": 0.272,
+            "2": 0.2944,
+            "3": 0.3167,
+            "4": 0.3479,
+            "5": 0.3702,
+            "6": 0.3958,
+            "7": 0.4315,
+            "8": 0.4672,
+            "9": 0.5029,
+            "10": 0.5408
+          }
+        }
+      ]
+    },
+
+    "basic_stage_2": {
+      "kind": "basic",
+      "tags": ["BASIC", "GLACIO", "SKILL_DMG"],
+      "cooldown_ms": 0,
+      "duration_ms": 850,
+      "hit_segments": [
+        {
+          "name": "Basic Attack Stage 2 - Hit 1",
+          "offset_ms": 200,
+          "repeat": 1,
+          "mv_by_level": {
+            "1": 0.1989,
+            "2": 0.2153,
+            "3": 0.2316,
+            "4": 0.2544,
+            "5": 0.2707,
+            "6": 0.2895,
+            "7": 0.3156,
+            "8": 0.3417,
+            "9": 0.3678,
+            "10": 0.3955
+          }
+        },
+        {
+          "name": "Basic Attack Stage 2 - Hit 2",
+          "offset_ms": 260,
+          "repeat": 1,
+          "mv_by_level": {
+            "1": 0.1989,
+            "2": 0.2153,
+            "3": 0.2316,
+            "4": 0.2544,
+            "5": 0.2707,
+            "6": 0.2895,
+            "7": 0.3156,
+            "8": 0.3417,
+            "9": 0.3678,
+            "10": 0.3955
+          }
+        },
+        {
+          "name": "Basic Attack Stage 2 - Hit 3",
+          "offset_ms": 360,
+          "repeat": 1,
+          "mv_by_level": {
+            "1": 0.2652,
+            "2": 0.287,
+            "3": 0.3087,
+            "4": 0.3392,
+            "5": 0.3609,
+            "6": 0.3859,
+            "7": 0.4207,
+            "8": 0.4555,
+            "9": 0.4903,
+            "10": 0.5273
+          }
+        }
+      ],
+      "resource_gains": [
+        { "resource_id": "moldable_crystals", "amount": 3 }
+      ]
+    },
+
+    "dodge_counter": {
+      "kind": "dodge_counter",
+      "tags": ["DODGE_COUNTER", "GLACIO", "SKILL_DMG"],
+      "cooldown_ms": 0,
+      "duration_ms": 900,
+      "hit_segments": [
+        {
+          "name": "Dodge Counter - Hit 1",
+          "offset_ms": 250,
+          "repeat": 1,
+          "mv_by_level": {
+            "1": 0.522,
+            "2": 0.5648,
+            "3": 0.6076,
+            "4": 0.6675,
+            "5": 0.7103,
+            "6": 0.7595,
+            "7": 0.828,
+            "8": 0.8965,
+            "9": 0.9649,
+            "10": 1.0377
+          }
+        },
+        {
+          "name": "Dodge Counter - Hit 2",
+          "offset_ms": 430,
+          "repeat": 1,
+          "mv_by_level": {
+            "1": 0.6919,
+            "2": 0.7486,
+            "3": 0.8054,
+            "4": 0.8848,
+            "5": 0.9415,
+            "6": 1.0068,
+            "7": 1.0976,
+            "8": 1.1883,
+            "9": 1.2791,
+            "10": 1.3755
+          }
+        }
+      ],
+      "resource_costs": [
+        { "resource_id": "moldable_crystals", "amount": 1 }
+      ],
+      "resource_gains": [
+        { "resource_id": "substance", "amount": 10 }
+      ]
+    },
+
+    "skill_art_of_violence": {
+      "kind": "skill",
+      "tags": ["SKILL", "GLACIO", "SKILL_DMG"],
+      "cooldown_ms": 8000,
+      "duration_ms": 1100,
+      "hit_segments": [
+        {
+          "name": "Art of Violence - Hit 1",
+          "offset_ms": 250,
+          "repeat": 1,
+          "mv_by_level": {
+            "1": 0.7249,
+            "2": 0.7843,
+            "3": 0.8437,
+            "4": 0.9269,
+            "5": 0.9864,
+            "6": 1.0547,
+            "7": 1.1498,
+            "8": 1.2449,
+            "9": 1.34,
+            "10": 1.4411
+          }
+        },
+        {
+          "name": "Art of Violence - Hit 2",
+          "offset_ms": 450,
+          "repeat": 1,
+          "mv_by_level": {
+            "1": 0.7249,
+            "2": 0.7843,
+            "3": 0.8437,
+            "4": 0.9269,
+            "5": 0.9864,
+            "6": 1.0547,
+            "7": 1.1498,
+            "8": 1.2449,
+            "9": 1.34,
+            "10": 1.4411
+          }
+        }
+      ],
+      "resource_gains": [
+        { "resource_id": "moldable_crystals", "amount": 3 }
+      ]
+    },
+
+    "skill_chromatic_splendor": {
+      "kind": "skill",
+      "tags": ["SKILL", "GLACIO", "SKILL_DMG"],
+      "cooldown_ms": 8000,
+      "duration_ms": 1300,
+      "params_schema": {
+        "consume_crystals": { "type": "int", "min": 0, "max": 6, "default": 3 }
+      },
+      "conditions": [
+        { "resource_at_least_param": { "resource_id": "moldable_crystals", "param": "consume_crystals" } }
+      ],
+      "resource_costs": [
+        { "resource_id": "moldable_crystals", "amount_param": "consume_crystals" }
+      ],
+      "resource_gains": [
+        { "resource_id": "substance", "amount_mul": { "param": "consume_crystals", "multiplier": 10 } }
+      ],
+      "state_changes": [
+        { "set_state": { "state_id": "final_bow", "enabled": true } }
+      ],
+      "hit_segments": [
+        {
+          "name": "Chromatic Splendor - Hit 1",
+          "offset_ms": 300,
+          "repeat": 1,
+          "mv_by_level": {
+            "1": 0.567,
+            "2": 0.6135,
+            "3": 0.66,
+            "4": 0.7251,
+            "5": 0.7716,
+            "6": 0.8251,
+            "7": 0.8995,
+            "8": 0.9739,
+            "9": 1.0483,
+            "10": 1.1273
+          }
+        },
+        {
+          "name": "Chromatic Splendor - Hit 2",
+          "offset_ms": 520,
+          "repeat": 1,
+          "mv_by_level": {
+            "1": 0.567,
+            "2": 0.6135,
+            "3": 0.66,
+            "4": 0.7251,
+            "5": 0.7716,
+            "6": 0.8251,
+            "7": 0.8995,
+            "8": 0.9739,
+            "9": 1.0483,
+            "10": 1.1273
+          }
+        },
+        {
+          "name": "Chromatic Splendor - Final",
+          "offset_ms": 820,
+          "repeat": 1,
+          "mv_by_level": {
+            "1": 1.701,
+            "2": 1.8405,
+            "3": 1.98,
+            "4": 2.1753,
+            "5": 2.3148,
+            "6": 2.4752,
+            "7": 2.6983,
+            "8": 2.9215,
+            "9": 3.1447,
+            "10": 3.3818
+          }
+        }
+      ]
+    },
+
+    "forte_imminent_oblivion": {
+      "kind": "forte",
+      "tags": ["FORTE", "GLACIO", "SKILL_DMG"],
+      "cooldown_ms": 22000,
+      "duration_ms": 1600,
+      "conditions": [
+        { "resource_at_least": { "resource_id": "substance", "value": 120 } }
+      ],
+      "resource_costs": [
+        { "resource_id": "substance", "amount": 120 }
+      ],
+      "cooldown_effects": [
+        { "reduce_cooldown": { "target_action": "skill_art_of_violence", "amount_ms": 6000 } }
+      ],
+      "hit_segments": [
+        {
+          "name": "Imminent Oblivion - Repeated Hits",
+          "offset_ms": 300,
+          "repeat": 5,
+          "mv_by_level": {
+            "1": 0.3362,
+            "2": 0.3638,
+            "3": 0.3913,
+            "4": 0.4299,
+            "5": 0.4575,
+            "6": 0.4892,
+            "7": 0.5333,
+            "8": 0.5774,
+            "9": 0.6215,
+            "10": 0.6683
+          }
+        },
+        {
+          "name": "Imminent Oblivion - Final",
+          "offset_ms": 1100,
+          "repeat": 1,
+          "mv_by_level": {
+            "1": 2.5211,
+            "2": 2.7278,
+            "3": 2.9345,
+            "4": 3.2239,
+            "5": 3.4307,
+            "6": 3.6684,
+            "7": 3.9992,
+            "8": 4.3299,
+            "9": 4.6607,
+            "10": 5.0121
+          }
+        }
+      ]
+    },
+
+    "lib_era_of_new_wave": {
+      "kind": "liberation",
+      "tags": ["LIB", "GLACIO", "SKILL_DMG", "ERA_OF_NEW_WAVE"],
+      "cooldown_ms": 25000,
+      "duration_ms": 1200,
+      "resonance_cost": 125,
+      "state_changes": [
+        { "set_state": { "state_id": "twilight_tango", "enabled": true, "duration_ms": 4500 } },
+        { "apply_debuff": { "debuff_id": "deconstruction_debuff", "duration_ms": 5000, "def_ignore": 0.18 } }
+      ],
+      "hit_segments": [
+        {
+          "name": "Era of New Wave (Initial AoE)",
+          "offset_ms": 350,
+          "repeat": 1,
+          "mv_by_level": {
+            "1": 2.0256,
+            "2": 2.1917,
+            "3": 2.3578,
+            "4": 2.5903,
+            "5": 2.7564,
+            "6": 2.9474,
+            "7": 3.2132,
+            "8": 3.4789,
+            "9": 3.7447,
+            "10": 4.0271
+          }
+        }
+      ]
+    },
+
+    "lib_death_knell": {
+      "kind": "lib_followup",
+      "tags": ["LIB", "GLACIO", "SKILL_DMG", "DEATH_KNELL"],
+      "cooldown_ms": 0,
+      "duration_ms": 700,
+      "conditions": [
+        { "state_active": "twilight_tango" }
+      ],
+      "resource_gains": [
+        { "resource_id": "meta_vectors", "amount": 1 }
+      ],
+      "hit_segments": [
+        {
+          "name": "Death Knell - Shot",
+          "offset_ms": 200,
+          "repeat": 1,
+          "mv_by_level": {
+            "1": 0.9237,
+            "2": 0.9994,
+            "3": 1.0752,
+            "4": 1.1812,
+            "5": 1.257,
+            "6": 1.3441,
+            "7": 1.4652,
+            "8": 1.5864,
+            "9": 1.7076,
+            "10": 1.8364
+          }
+        },
+        {
+          "name": "Death Knell - Crystal Shards",
+          "offset_ms": 260,
+          "repeat": 4,
+          "mv_by_level": {
+            "1": 0.073,
+            "2": 0.0789,
+            "3": 0.0849,
+            "4": 0.0933,
+            "5": 0.0993,
+            "6": 0.1062,
+            "7": 0.1157,
+            "8": 0.1253,
+            "9": 0.1349,
+            "10": 0.145
+          }
+        }
+      ]
+    },
+
+    "lib_fatal_finale": {
+      "kind": "lib_finisher",
+      "tags": ["LIB", "GLACIO", "SKILL_DMG", "FATAL_FINALE"],
+      "cooldown_ms": 0,
+      "duration_ms": 900,
+      "conditions": [
+        { "state_active": "twilight_tango" },
+        { "resource_at_least": { "resource_id": "meta_vectors", "value": 4 } }
+      ],
+      "resource_costs": [
+        { "resource_id": "meta_vectors", "amount": 4 }
+      ],
+      "hit_segments": [
+        {
+          "name": "Fatal Finale (AoE)",
+          "offset_ms": 300,
+          "repeat": 1,
+          "mv_by_level": {
+            "1": 3.2409,
+            "2": 3.5067,
+            "3": 3.7724,
+            "4": 4.1445,
+            "5": 4.4103,
+            "6": 4.7159,
+            "7": 5.1411,
+            "8": 5.5663,
+            "9": 5.9915,
+            "10": 6.4433
+          }
+        }
+      ]
+    },
+
+    "outro_closing_remark": {
+      "kind": "outro",
+      "tags": ["OUTRO", "GLACIO", "SKILL_DMG"],
+      "cooldown_ms": 0,
+      "duration_ms": 900,
+      "hit_segments": [
+        { "name": "Outro", "offset_ms": 250, "repeat": 1, "mv": 7.942 }
+      ]
+    }
+  }
+}

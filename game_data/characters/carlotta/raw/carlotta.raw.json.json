@@ -1,0 +1,659 @@
+{
+  "character": "Carlotta",
+  "attribute": "Attribute.GLACIO",
+  "scalingStat": "ATK",
+  "enums": {
+    "defaultDamageType": "DamageType.SKILL_DMG",
+    "notes": [
+      "Per il tuo calculator puoi rimappare DamageType per Basic/Heavy/Intro/Outro se ti serve; qui ho lasciato tutto su SKILL_DMG come da tua indicazione per la ulti."
+    ]
+  },
+  "baseStatsScaling": {
+    "source": "wutheringwaves.fandom.com/wiki/Carlotta/Combat",
+    "breakpoints": [
+      { "ascensionPhase": 0, "level": "1/20", "baseHP": 996.0, "baseATK": 37.0, "baseDEF": 98.0 },
+      { "ascensionPhase": 0, "level": "20/20", "baseHP": 2589.6, "baseATK": 96.2, "baseDEF": 250.88 },
+      { "ascensionPhase": 1, "level": "20/40", "baseHP": 3254.93, "baseATK": 123.21, "baseDEF": 314.58 },
+      { "ascensionPhase": 1, "level": "40/40", "baseHP": 4932.69, "baseATK": 185.0, "baseDEF": 476.28 },
+      { "ascensionPhase": 2, "level": "40/50", "baseHP": 5587.56, "baseATK": 213.86, "baseDEF": 539.98 },
+      { "ascensionPhase": 2, "level": "50/50", "baseHP": 6434.16, "baseATK": 244.57, "baseDEF": 621.32 },
+      { "ascensionPhase": 3, "level": "50/60", "baseHP": 7101.48, "baseATK": 273.06, "baseDEF": 684.04 },
+      { "ascensionPhase": 3, "level": "60/60", "baseHP": 7938.12, "baseATK": 304.14, "baseDEF": 764.4 },
+      { "ascensionPhase": 4, "level": "60/70", "baseHP": 8603.45, "baseATK": 330.78, "baseDEF": 828.39 },
+      { "ascensionPhase": 4, "level": "70/70", "baseHP": 9443.87, "baseATK": 363.71, "baseDEF": 909.56 },
+      { "ascensionPhase": 5, "level": "70/80", "baseHP": 10107.41, "baseATK": 382.21, "baseDEF": 973.11 },
+      { "ascensionPhase": 5, "level": "80/80", "baseHP": 10946.04, "baseATK": 413.17, "baseDEF": 1053.5 },
+      { "ascensionPhase": 6, "level": "80/90", "baseHP": 11611.19, "baseATK": 431.67, "baseDEF": 1117.05 },
+      { "ascensionPhase": 6, "level": "90/90", "baseHP": 12450.0, "baseATK": 462.5, "baseDEF": 1197.76 }
+    ],
+    "interpolation": {
+      "suggestion": "Per livelli intermedi (es. 37), interpola linearmente tra i due breakpoint che lo contengono (stesso ascension phase)."
+    }
+  },
+  "resources": {
+    "moldableCrystals": {
+      "max": 6,
+      "notes": [
+        "Non si guadagnano durante Twilight Tango (triggerata dalla Liberation).",
+        "Restore +3 su: Basic Attack Stage 2, Heavy Attack, Mid-air Attack Customary Greetings, Intro Skill, Resonance Skill, Dodge riuscita."
+      ]
+    },
+    "substance": {
+      "max": 120,
+      "notes": [
+        "Non si guadagna durante Twilight Tango (triggerata dalla Liberation).",
+        "Restore +30 con Intro Skill.",
+        "Restore +10 per ogni Moldable Crystal consumato da: Resonance Skill Chromatic Splendor, Basic Attack Necessary Measures.",
+        "Dodge Counter: consuma 1 Moldable Crystal e restore +10 Substance."
+      ]
+    },
+    "metaVectors": {
+      "notes": [
+        "Durante Twilight Tango: ogni Death Knell dà 1 Meta Vector.",
+        "Con 4 Meta Vectors: si può castare Fatal Finale."
+      ]
+    },
+    "deconstruction": {
+      "durationSeconds": 4,
+      "effect": "Ignora 18% DEF dei target colpiti (quando inflitti da Era of New Wave)."
+    },
+    "finalBowState": {
+      "trigger": "Quando Substance è piena",
+      "effect": "Aumenta di +80% il DMG Multiplier di Era of New Wave, Death Knell e Fatal Finale (finché non swap off-field durante Twilight Tango o finché Tango finisce)."
+    }
+  },
+  "skills": {
+    "basicAttack": {
+      "name": "Silent Execution",
+      "attribute": "Attribute.GLACIO",
+      "damageType": "DamageType.SKILL_DMG",
+      "durationSeconds": null,
+      "stamina": { "heavyAttackCost": 25, "midAirCost": 30 },
+      "levels": {
+        "1": {
+          "hits": [
+            { "name": "Basic Attack Stage 1", "multiplierPct": 27.2, "hitCount": 1 },
+            { "name": "Basic Attack Stage 2 - Hit 1", "multiplierPct": 19.89, "hitCount": 1 },
+            { "name": "Basic Attack Stage 2 - Hit 2", "multiplierPct": 19.89, "hitCount": 1 },
+            { "name": "Basic Attack Stage 2 - Hit 3", "multiplierPct": 26.52, "hitCount": 1 },
+
+            { "name": "Necessary Measures Stage 1", "multiplierPct": 33.15, "hitCount": 1 },
+            { "name": "Necessary Measures Stage 2 - Hit 1", "multiplierPct": 30.22, "hitCount": 1 },
+            { "name": "Necessary Measures Stage 2 - Hit 2", "multiplierPct": 36.94, "hitCount": 1 },
+            { "name": "Necessary Measures Stage 3 - Shot", "multiplierPct": 70.38, "hitCount": 1 },
+            { "name": "Necessary Measures Stage 3 - Crystal Shards", "multiplierPct": 11.73, "hitCount": 4 },
+
+            { "name": "Heavy Attack - Hit Group A", "multiplierPct": 11.48, "hitCount": 2 },
+            { "name": "Heavy Attack - Hit Group B", "multiplierPct": 11.48, "hitCount": 2 },
+            { "name": "Heavy Attack - Finisher", "multiplierPct": 30.6, "hitCount": 1 },
+
+            { "name": "Heavy Attack: Containment Tactics - Hit Group A", "multiplierPct": 17.22, "hitCount": 2 },
+            { "name": "Heavy Attack: Containment Tactics - Hit Group B", "multiplierPct": 17.22, "hitCount": 2 },
+            { "name": "Heavy Attack: Containment Tactics - Finisher", "multiplierPct": 45.9, "hitCount": 1 },
+
+            { "name": "Mid-air Attack", "multiplierPct": 52.7, "hitCount": 1 },
+            { "name": "Mid-air Attack: Customary Greetings - Hit 1", "multiplierPct": 54.32, "hitCount": 1 },
+            { "name": "Mid-air Attack: Customary Greetings - Hit 2", "multiplierPct": 66.39, "hitCount": 1 },
+
+            { "name": "Dodge Counter - Hit 1", "multiplierPct": 52.2, "hitCount": 1 },
+            { "name": "Dodge Counter - Hit 2", "multiplierPct": 69.19, "hitCount": 1 }
+          ]
+        },
+        "2": {
+          "hits": [
+            { "name": "Basic Attack Stage 1", "multiplierPct": 29.44, "hitCount": 1 },
+            { "name": "Basic Attack Stage 2 - Hit 1", "multiplierPct": 21.53, "hitCount": 1 },
+            { "name": "Basic Attack Stage 2 - Hit 2", "multiplierPct": 21.53, "hitCount": 1 },
+            { "name": "Basic Attack Stage 2 - Hit 3", "multiplierPct": 28.7, "hitCount": 1 },
+
+            { "name": "Necessary Measures Stage 1", "multiplierPct": 35.87, "hitCount": 1 },
+            { "name": "Necessary Measures Stage 2 - Hit 1", "multiplierPct": 32.7, "hitCount": 1 },
+            { "name": "Necessary Measures Stage 2 - Hit 2", "multiplierPct": 39.97, "hitCount": 1 },
+            { "name": "Necessary Measures Stage 3 - Shot", "multiplierPct": 76.16, "hitCount": 1 },
+            { "name": "Necessary Measures Stage 3 - Crystal Shards", "multiplierPct": 12.7, "hitCount": 4 },
+
+            { "name": "Heavy Attack - Hit Group A", "multiplierPct": 12.42, "hitCount": 2 },
+            { "name": "Heavy Attack - Hit Group B", "multiplierPct": 12.42, "hitCount": 2 },
+            { "name": "Heavy Attack - Finisher", "multiplierPct": 33.11, "hitCount": 1 },
+
+            { "name": "Heavy Attack: Containment Tactics - Hit Group A", "multiplierPct": 18.63, "hitCount": 2 },
+            { "name": "Heavy Attack: Containment Tactics - Hit Group B", "multiplierPct": 18.63, "hitCount": 2 },
+            { "name": "Heavy Attack: Containment Tactics - Finisher", "multiplierPct": 49.67, "hitCount": 1 },
+
+            { "name": "Mid-air Attack", "multiplierPct": 57.03, "hitCount": 1 },
+            { "name": "Mid-air Attack: Customary Greetings - Hit 1", "multiplierPct": 58.77, "hitCount": 1 },
+            { "name": "Mid-air Attack: Customary Greetings - Hit 2", "multiplierPct": 71.83, "hitCount": 1 },
+
+            { "name": "Dodge Counter - Hit 1", "multiplierPct": 56.48, "hitCount": 1 },
+            { "name": "Dodge Counter - Hit 2", "multiplierPct": 74.86, "hitCount": 1 }
+          ]
+        },
+        "3": {
+          "hits": [
+            { "name": "Basic Attack Stage 1", "multiplierPct": 31.67, "hitCount": 1 },
+            { "name": "Basic Attack Stage 2 - Hit 1", "multiplierPct": 23.16, "hitCount": 1 },
+            { "name": "Basic Attack Stage 2 - Hit 2", "multiplierPct": 23.16, "hitCount": 1 },
+            { "name": "Basic Attack Stage 2 - Hit 3", "multiplierPct": 30.87, "hitCount": 1 },
+
+            { "name": "Necessary Measures Stage 1", "multiplierPct": 38.59, "hitCount": 1 },
+            { "name": "Necessary Measures Stage 2 - Hit 1", "multiplierPct": 35.18, "hitCount": 1 },
+            { "name": "Necessary Measures Stage 2 - Hit 2", "multiplierPct": 42.99, "hitCount": 1 },
+            { "name": "Necessary Measures Stage 3 - Shot", "multiplierPct": 81.93, "hitCount": 1 },
+            { "name": "Necessary Measures Stage 3 - Crystal Shards", "multiplierPct": 13.66, "hitCount": 4 },
+
+            { "name": "Heavy Attack - Hit Group A", "multiplierPct": 13.36, "hitCount": 2 },
+            { "name": "Heavy Attack - Hit Group B", "multiplierPct": 13.36, "hitCount": 2 },
+            { "name": "Heavy Attack - Finisher", "multiplierPct": 35.62, "hitCount": 1 },
+
+            { "name": "Heavy Attack: Containment Tactics - Hit Group A", "multiplierPct": 20.04, "hitCount": 2 },
+            { "name": "Heavy Attack: Containment Tactics - Hit Group B", "multiplierPct": 20.04, "hitCount": 2 },
+            { "name": "Heavy Attack: Containment Tactics - Finisher", "multiplierPct": 53.43, "hitCount": 1 },
+
+            { "name": "Mid-air Attack", "multiplierPct": 61.35, "hitCount": 1 },
+            { "name": "Mid-air Attack: Customary Greetings - Hit 1", "multiplierPct": 63.23, "hitCount": 1 },
+            { "name": "Mid-air Attack: Customary Greetings - Hit 2", "multiplierPct": 77.28, "hitCount": 1 },
+
+            { "name": "Dodge Counter - Hit 1", "multiplierPct": 60.76, "hitCount": 1 },
+            { "name": "Dodge Counter - Hit 2", "multiplierPct": 80.54, "hitCount": 1 }
+          ]
+        },
+        "4": {
+          "hits": [
+            { "name": "Basic Attack Stage 1", "multiplierPct": 34.79, "hitCount": 1 },
+            { "name": "Basic Attack Stage 2 - Hit 1", "multiplierPct": 25.44, "hitCount": 1 },
+            { "name": "Basic Attack Stage 2 - Hit 2", "multiplierPct": 25.44, "hitCount": 1 },
+            { "name": "Basic Attack Stage 2 - Hit 3", "multiplierPct": 33.92, "hitCount": 1 },
+
+            { "name": "Necessary Measures Stage 1", "multiplierPct": 42.4, "hitCount": 1 },
+            { "name": "Necessary Measures Stage 2 - Hit 1", "multiplierPct": 38.65, "hitCount": 1 },
+            { "name": "Necessary Measures Stage 2 - Hit 2", "multiplierPct": 47.23, "hitCount": 1 },
+            { "name": "Necessary Measures Stage 3 - Shot", "multiplierPct": 90.01, "hitCount": 1 },
+            { "name": "Necessary Measures Stage 3 - Crystal Shards", "multiplierPct": 15.01, "hitCount": 4 },
+
+            { "name": "Heavy Attack - Hit Group A", "multiplierPct": 14.68, "hitCount": 2 },
+            { "name": "Heavy Attack - Hit Group B", "multiplierPct": 14.68, "hitCount": 2 },
+            { "name": "Heavy Attack - Finisher", "multiplierPct": 39.14, "hitCount": 1 },
+
+            { "name": "Heavy Attack: Containment Tactics - Hit Group A", "multiplierPct": 22.02, "hitCount": 2 },
+            { "name": "Heavy Attack: Containment Tactics - Hit Group B", "multiplierPct": 22.02, "hitCount": 2 },
+            { "name": "Heavy Attack: Containment Tactics - Finisher", "multiplierPct": 58.7, "hitCount": 1 },
+
+            { "name": "Mid-air Attack", "multiplierPct": 67.4, "hitCount": 1 },
+            { "name": "Mid-air Attack: Customary Greetings - Hit 1", "multiplierPct": 69.46, "hitCount": 1 },
+            { "name": "Mid-air Attack: Customary Greetings - Hit 2", "multiplierPct": 84.9, "hitCount": 1 },
+
+            { "name": "Dodge Counter - Hit 1", "multiplierPct": 66.75, "hitCount": 1 },
+            { "name": "Dodge Counter - Hit 2", "multiplierPct": 88.48, "hitCount": 1 }
+          ]
+        },
+        "5": {
+          "hits": [
+            { "name": "Basic Attack Stage 1", "multiplierPct": 37.02, "hitCount": 1 },
+            { "name": "Basic Attack Stage 2 - Hit 1", "multiplierPct": 27.07, "hitCount": 1 },
+            { "name": "Basic Attack Stage 2 - Hit 2", "multiplierPct": 27.07, "hitCount": 1 },
+            { "name": "Basic Attack Stage 2 - Hit 3", "multiplierPct": 36.09, "hitCount": 1 },
+
+            { "name": "Necessary Measures Stage 1", "multiplierPct": 45.12, "hitCount": 1 },
+            { "name": "Necessary Measures Stage 2 - Hit 1", "multiplierPct": 41.12, "hitCount": 1 },
+            { "name": "Necessary Measures Stage 2 - Hit 2", "multiplierPct": 50.26, "hitCount": 1 },
+            { "name": "Necessary Measures Stage 3 - Shot", "multiplierPct": 95.78, "hitCount": 1 },
+            { "name": "Necessary Measures Stage 3 - Crystal Shards", "multiplierPct": 15.97, "hitCount": 4 },
+
+            { "name": "Heavy Attack - Hit Group A", "multiplierPct": 15.62, "hitCount": 2 },
+            { "name": "Heavy Attack - Hit Group B", "multiplierPct": 15.62, "hitCount": 2 },
+            { "name": "Heavy Attack - Finisher", "multiplierPct": 41.65, "hitCount": 1 },
+
+            { "name": "Heavy Attack: Containment Tactics - Hit Group A", "multiplierPct": 23.43, "hitCount": 2 },
+            { "name": "Heavy Attack: Containment Tactics - Hit Group B", "multiplierPct": 23.43, "hitCount": 2 },
+            { "name": "Heavy Attack: Containment Tactics - Finisher", "multiplierPct": 62.47, "hitCount": 1 },
+
+            { "name": "Mid-air Attack", "multiplierPct": 71.72, "hitCount": 1 },
+            { "name": "Mid-air Attack: Customary Greetings - Hit 1", "multiplierPct": 73.92, "hitCount": 1 },
+            { "name": "Mid-air Attack: Customary Greetings - Hit 2", "multiplierPct": 90.34, "hitCount": 1 },
+
+            { "name": "Dodge Counter - Hit 1", "multiplierPct": 71.03, "hitCount": 1 },
+            { "name": "Dodge Counter - Hit 2", "multiplierPct": 94.15, "hitCount": 1 }
+          ]
+        },
+        "6": {
+          "hits": [
+            { "name": "Basic Attack Stage 1", "multiplierPct": 39.58, "hitCount": 1 },
+            { "name": "Basic Attack Stage 2 - Hit 1", "multiplierPct": 28.95, "hitCount": 1 },
+            { "name": "Basic Attack Stage 2 - Hit 2", "multiplierPct": 28.95, "hitCount": 1 },
+            { "name": "Basic Attack Stage 2 - Hit 3", "multiplierPct": 38.59, "hitCount": 1 },
+
+            { "name": "Necessary Measures Stage 1", "multiplierPct": 48.24, "hitCount": 1 },
+            { "name": "Necessary Measures Stage 2 - Hit 1", "multiplierPct": 43.97, "hitCount": 1 },
+            { "name": "Necessary Measures Stage 2 - Hit 2", "multiplierPct": 53.75, "hitCount": 1 },
+            { "name": "Necessary Measures Stage 3 - Shot", "multiplierPct": 102.41, "hitCount": 1 },
+            { "name": "Necessary Measures Stage 3 - Crystal Shards", "multiplierPct": 17.07, "hitCount": 4 },
+
+            { "name": "Heavy Attack - Hit Group A", "multiplierPct": 16.7, "hitCount": 2 },
+            { "name": "Heavy Attack - Hit Group B", "multiplierPct": 16.7, "hitCount": 2 },
+            { "name": "Heavy Attack - Finisher", "multiplierPct": 44.53, "hitCount": 1 },
+
+            { "name": "Heavy Attack: Containment Tactics - Hit Group A", "multiplierPct": 25.05, "hitCount": 2 },
+            { "name": "Heavy Attack: Containment Tactics - Hit Group B", "multiplierPct": 25.05, "hitCount": 2 },
+            { "name": "Heavy Attack: Containment Tactics - Finisher", "multiplierPct": 66.79, "hitCount": 1 },
+
+            { "name": "Mid-air Attack", "multiplierPct": 76.69, "hitCount": 1 },
+            { "name": "Mid-air Attack: Customary Greetings - Hit 1", "multiplierPct": 79.04, "hitCount": 1 },
+            { "name": "Mid-air Attack: Customary Greetings - Hit 2", "multiplierPct": 96.6, "hitCount": 1 },
+
+            { "name": "Dodge Counter - Hit 1", "multiplierPct": 75.95, "hitCount": 1 },
+            { "name": "Dodge Counter - Hit 2", "multiplierPct": 100.68, "hitCount": 1 }
+          ]
+        },
+        "7": {
+          "hits": [
+            { "name": "Basic Attack Stage 1", "multiplierPct": 43.15, "hitCount": 1 },
+            { "name": "Basic Attack Stage 2 - Hit 1", "multiplierPct": 31.56, "hitCount": 1 },
+            { "name": "Basic Attack Stage 2 - Hit 2", "multiplierPct": 31.56, "hitCount": 1 },
+            { "name": "Basic Attack Stage 2 - Hit 3", "multiplierPct": 42.07, "hitCount": 1 },
+
+            { "name": "Necessary Measures Stage 1", "multiplierPct": 52.59, "hitCount": 1 },
+            { "name": "Necessary Measures Stage 2 - Hit 1", "multiplierPct": 47.94, "hitCount": 1 },
+            { "name": "Necessary Measures Stage 2 - Hit 2", "multiplierPct": 58.59, "hitCount": 1 },
+            { "name": "Necessary Measures Stage 3 - Shot", "multiplierPct": 111.65, "hitCount": 1 },
+            { "name": "Necessary Measures Stage 3 - Crystal Shards", "multiplierPct": 18.61, "hitCount": 4 },
+
+            { "name": "Heavy Attack - Hit Group A", "multiplierPct": 18.21, "hitCount": 2 },
+            { "name": "Heavy Attack - Hit Group B", "multiplierPct": 18.21, "hitCount": 2 },
+            { "name": "Heavy Attack - Finisher", "multiplierPct": 48.55, "hitCount": 1 },
+
+            { "name": "Heavy Attack: Containment Tactics - Hit Group A", "multiplierPct": 27.31, "hitCount": 2 },
+            { "name": "Heavy Attack: Containment Tactics - Hit Group B", "multiplierPct": 27.31, "hitCount": 2 },
+            { "name": "Heavy Attack: Containment Tactics - Finisher", "multiplierPct": 72.82, "hitCount": 1 },
+
+            { "name": "Mid-air Attack", "multiplierPct": 83.6, "hitCount": 1 },
+            { "name": "Mid-air Attack: Customary Greetings - Hit 1", "multiplierPct": 86.16, "hitCount": 1 },
+            { "name": "Mid-air Attack: Customary Greetings - Hit 2", "multiplierPct": 105.31, "hitCount": 1 },
+
+            { "name": "Dodge Counter - Hit 1", "multiplierPct": 82.8, "hitCount": 1 },
+            { "name": "Dodge Counter - Hit 2", "multiplierPct": 109.76, "hitCount": 1 }
+          ]
+        },
+        "8": {
+          "hits": [
+            { "name": "Basic Attack Stage 1", "multiplierPct": 46.72, "hitCount": 1 },
+            { "name": "Basic Attack Stage 2 - Hit 1", "multiplierPct": 34.17, "hitCount": 1 },
+            { "name": "Basic Attack Stage 2 - Hit 2", "multiplierPct": 34.17, "hitCount": 1 },
+            { "name": "Basic Attack Stage 2 - Hit 3", "multiplierPct": 45.55, "hitCount": 1 },
+
+            { "name": "Necessary Measures Stage 1", "multiplierPct": 56.94, "hitCount": 1 },
+            { "name": "Necessary Measures Stage 2 - Hit 1", "multiplierPct": 51.9, "hitCount": 1 },
+            { "name": "Necessary Measures Stage 2 - Hit 2", "multiplierPct": 63.44, "hitCount": 1 },
+            { "name": "Necessary Measures Stage 3 - Shot", "multiplierPct": 120.88, "hitCount": 1 },
+            { "name": "Necessary Measures Stage 3 - Crystal Shards", "multiplierPct": 20.15, "hitCount": 4 },
+
+            { "name": "Heavy Attack - Hit Group A", "multiplierPct": 19.71, "hitCount": 2 },
+            { "name": "Heavy Attack - Hit Group B", "multiplierPct": 19.71, "hitCount": 2 },
+            { "name": "Heavy Attack - Finisher", "multiplierPct": 52.56, "hitCount": 1 },
+
+            { "name": "Heavy Attack: Containment Tactics - Hit Group A", "multiplierPct": 29.57, "hitCount": 2 },
+            { "name": "Heavy Attack: Containment Tactics - Hit Group B", "multiplierPct": 29.57, "hitCount": 2 },
+            { "name": "Heavy Attack: Containment Tactics - Finisher", "multiplierPct": 78.84, "hitCount": 1 },
+
+            { "name": "Mid-air Attack", "multiplierPct": 90.52, "hitCount": 1 },
+            { "name": "Mid-air Attack: Customary Greetings - Hit 1", "multiplierPct": 93.29, "hitCount": 1 },
+            { "name": "Mid-air Attack: Customary Greetings - Hit 2", "multiplierPct": 114.02, "hitCount": 1 },
+
+            { "name": "Dodge Counter - Hit 1", "multiplierPct": 89.65, "hitCount": 1 },
+            { "name": "Dodge Counter - Hit 2", "multiplierPct": 118.83, "hitCount": 1 }
+          ]
+        },
+        "9": {
+          "hits": [
+            { "name": "Basic Attack Stage 1", "multiplierPct": 50.29, "hitCount": 1 },
+            { "name": "Basic Attack Stage 2 - Hit 1", "multiplierPct": 36.78, "hitCount": 1 },
+            { "name": "Basic Attack Stage 2 - Hit 2", "multiplierPct": 36.78, "hitCount": 1 },
+            { "name": "Basic Attack Stage 2 - Hit 3", "multiplierPct": 49.03, "hitCount": 1 },
+
+            { "name": "Necessary Measures Stage 1", "multiplierPct": 61.29, "hitCount": 1 },
+            { "name": "Necessary Measures Stage 2 - Hit 1", "multiplierPct": 55.87, "hitCount": 1 },
+            { "name": "Necessary Measures Stage 2 - Hit 2", "multiplierPct": 68.28, "hitCount": 1 },
+            { "name": "Necessary Measures Stage 3 - Shot", "multiplierPct": 130.12, "hitCount": 1 },
+            { "name": "Necessary Measures Stage 3 - Crystal Shards", "multiplierPct": 21.69, "hitCount": 4 },
+
+            { "name": "Heavy Attack - Hit Group A", "multiplierPct": 21.22, "hitCount": 2 },
+            { "name": "Heavy Attack - Hit Group B", "multiplierPct": 21.22, "hitCount": 2 },
+            { "name": "Heavy Attack - Finisher", "multiplierPct": 56.58, "hitCount": 1 },
+
+            { "name": "Heavy Attack: Containment Tactics - Hit Group A", "multiplierPct": 31.83, "hitCount": 2 },
+            { "name": "Heavy Attack: Containment Tactics - Hit Group B", "multiplierPct": 31.83, "hitCount": 2 },
+            { "name": "Heavy Attack: Containment Tactics - Finisher", "multiplierPct": 84.86, "hitCount": 1 },
+
+            { "name": "Mid-air Attack", "multiplierPct": 97.43, "hitCount": 1 },
+            { "name": "Mid-air Attack: Customary Greetings - Hit 1", "multiplierPct": 100.42, "hitCount": 1 },
+            { "name": "Mid-air Attack: Customary Greetings - Hit 2", "multiplierPct": 122.73, "hitCount": 1 },
+
+            { "name": "Dodge Counter - Hit 1", "multiplierPct": 96.49, "hitCount": 1 },
+            { "name": "Dodge Counter - Hit 2", "multiplierPct": 127.91, "hitCount": 1 }
+          ]
+        },
+        "10": {
+          "hits": [
+            { "name": "Basic Attack Stage 1", "multiplierPct": 54.08, "hitCount": 1 },
+            { "name": "Basic Attack Stage 2 - Hit 1", "multiplierPct": 39.55, "hitCount": 1 },
+            { "name": "Basic Attack Stage 2 - Hit 2", "multiplierPct": 39.55, "hitCount": 1 },
+            { "name": "Basic Attack Stage 2 - Hit 3", "multiplierPct": 52.73, "hitCount": 1 },
+
+            { "name": "Necessary Measures Stage 1", "multiplierPct": 65.91, "hitCount": 1 },
+            { "name": "Necessary Measures Stage 2 - Hit 1", "multiplierPct": 60.08, "hitCount": 1 },
+            { "name": "Necessary Measures Stage 2 - Hit 2", "multiplierPct": 73.43, "hitCount": 1 },
+            { "name": "Necessary Measures Stage 3 - Shot", "multiplierPct": 139.93, "hitCount": 1 },
+            { "name": "Necessary Measures Stage 3 - Crystal Shards", "multiplierPct": 23.33, "hitCount": 4 },
+
+            { "name": "Heavy Attack - Hit Group A", "multiplierPct": 22.82, "hitCount": 2 },
+            { "name": "Heavy Attack - Hit Group B", "multiplierPct": 22.82, "hitCount": 2 },
+            { "name": "Heavy Attack - Finisher", "multiplierPct": 60.84, "hitCount": 1 },
+
+            { "name": "Heavy Attack: Containment Tactics - Hit Group A", "multiplierPct": 34.23, "hitCount": 2 },
+            { "name": "Heavy Attack: Containment Tactics - Hit Group B", "multiplierPct": 34.23, "hitCount": 2 },
+            { "name": "Heavy Attack: Containment Tactics - Finisher", "multiplierPct": 91.26, "hitCount": 1 },
+
+            { "name": "Mid-air Attack", "multiplierPct": 104.78, "hitCount": 1 },
+            { "name": "Mid-air Attack: Customary Greetings - Hit 1", "multiplierPct": 107.99, "hitCount": 1 },
+            { "name": "Mid-air Attack: Customary Greetings - Hit 2", "multiplierPct": 131.99, "hitCount": 1 },
+
+            { "name": "Dodge Counter - Hit 1", "multiplierPct": 103.77, "hitCount": 1 },
+            { "name": "Dodge Counter - Hit 2", "multiplierPct": 137.55, "hitCount": 1 }
+          ]
+        }
+      }
+    },
+    "resonanceSkill": {
+      "name": "Art of Violence",
+      "attribute": "Attribute.GLACIO",
+      "damageType": "DamageType.SKILL_DMG",
+      "durationSeconds": null,
+      "cooldownSeconds": 14,
+      "concertoRegen": { "skill": 5, "chromaticSplendor": 5 },
+      "levels": {
+        "1": {
+          "hits": [
+            { "name": "Art of Violence - Hit 1", "multiplierPct": 72.49, "hitCount": 1 },
+            { "name": "Art of Violence - Hit 2", "multiplierPct": 72.49, "hitCount": 1 },
+            { "name": "Chromatic Splendor - Hit 1", "multiplierPct": 56.7, "hitCount": 1 },
+            { "name": "Chromatic Splendor - Hit 2", "multiplierPct": 56.7, "hitCount": 1 },
+            { "name": "Chromatic Splendor - Final", "multiplierPct": 170.1, "hitCount": 1 }
+          ]
+        },
+        "2": {
+          "hits": [
+            { "name": "Art of Violence - Hit 1", "multiplierPct": 78.43, "hitCount": 1 },
+            { "name": "Art of Violence - Hit 2", "multiplierPct": 78.43, "hitCount": 1 },
+            { "name": "Chromatic Splendor - Hit 1", "multiplierPct": 61.35, "hitCount": 1 },
+            { "name": "Chromatic Splendor - Hit 2", "multiplierPct": 61.35, "hitCount": 1 },
+            { "name": "Chromatic Splendor - Final", "multiplierPct": 184.05, "hitCount": 1 }
+          ]
+        },
+        "3": {
+          "hits": [
+            { "name": "Art of Violence - Hit 1", "multiplierPct": 84.37, "hitCount": 1 },
+            { "name": "Art of Violence - Hit 2", "multiplierPct": 84.37, "hitCount": 1 },
+            { "name": "Chromatic Splendor - Hit 1", "multiplierPct": 66.0, "hitCount": 1 },
+            { "name": "Chromatic Splendor - Hit 2", "multiplierPct": 66.0, "hitCount": 1 },
+            { "name": "Chromatic Splendor - Final", "multiplierPct": 198.0, "hitCount": 1 }
+          ]
+        },
+        "4": {
+          "hits": [
+            { "name": "Art of Violence - Hit 1", "multiplierPct": 92.69, "hitCount": 1 },
+            { "name": "Art of Violence - Hit 2", "multiplierPct": 92.69, "hitCount": 1 },
+            { "name": "Chromatic Splendor - Hit 1", "multiplierPct": 72.51, "hitCount": 1 },
+            { "name": "Chromatic Splendor - Hit 2", "multiplierPct": 72.51, "hitCount": 1 },
+            { "name": "Chromatic Splendor - Final", "multiplierPct": 217.53, "hitCount": 1 }
+          ]
+        },
+        "5": {
+          "hits": [
+            { "name": "Art of Violence - Hit 1", "multiplierPct": 98.64, "hitCount": 1 },
+            { "name": "Art of Violence - Hit 2", "multiplierPct": 98.64, "hitCount": 1 },
+            { "name": "Chromatic Splendor - Hit 1", "multiplierPct": 77.16, "hitCount": 1 },
+            { "name": "Chromatic Splendor - Hit 2", "multiplierPct": 77.16, "hitCount": 1 },
+            { "name": "Chromatic Splendor - Final", "multiplierPct": 231.48, "hitCount": 1 }
+          ]
+        },
+        "6": {
+          "hits": [
+            { "name": "Art of Violence - Hit 1", "multiplierPct": 105.47, "hitCount": 1 },
+            { "name": "Art of Violence - Hit 2", "multiplierPct": 105.47, "hitCount": 1 },
+            { "name": "Chromatic Splendor - Hit 1", "multiplierPct": 82.51, "hitCount": 1 },
+            { "name": "Chromatic Splendor - Hit 2", "multiplierPct": 82.51, "hitCount": 1 },
+            { "name": "Chromatic Splendor - Final", "multiplierPct": 247.52, "hitCount": 1 }
+          ]
+        },
+        "7": {
+          "hits": [
+            { "name": "Art of Violence - Hit 1", "multiplierPct": 114.98, "hitCount": 1 },
+            { "name": "Art of Violence - Hit 2", "multiplierPct": 114.98, "hitCount": 1 },
+            { "name": "Chromatic Splendor - Hit 1", "multiplierPct": 89.95, "hitCount": 1 },
+            { "name": "Chromatic Splendor - Hit 2", "multiplierPct": 89.95, "hitCount": 1 },
+            { "name": "Chromatic Splendor - Final", "multiplierPct": 269.83, "hitCount": 1 }
+          ]
+        },
+        "8": {
+          "hits": [
+            { "name": "Art of Violence - Hit 1", "multiplierPct": 124.49, "hitCount": 1 },
+            { "name": "Art of Violence - Hit 2", "multiplierPct": 124.49, "hitCount": 1 },
+            { "name": "Chromatic Splendor - Hit 1", "multiplierPct": 97.39, "hitCount": 1 },
+            { "name": "Chromatic Splendor - Hit 2", "multiplierPct": 97.39, "hitCount": 1 },
+            { "name": "Chromatic Splendor - Final", "multiplierPct": 292.15, "hitCount": 1 }
+          ]
+        },
+        "9": {
+          "hits": [
+            { "name": "Art of Violence - Hit 1", "multiplierPct": 134.0, "hitCount": 1 },
+            { "name": "Art of Violence - Hit 2", "multiplierPct": 134.0, "hitCount": 1 },
+            { "name": "Chromatic Splendor - Hit 1", "multiplierPct": 104.83, "hitCount": 1 },
+            { "name": "Chromatic Splendor - Hit 2", "multiplierPct": 104.83, "hitCount": 1 },
+            { "name": "Chromatic Splendor - Final", "multiplierPct": 314.47, "hitCount": 1 }
+          ]
+        },
+        "10": {
+          "hits": [
+            { "name": "Art of Violence - Hit 1", "multiplierPct": 144.11, "hitCount": 1 },
+            { "name": "Art of Violence - Hit 2", "multiplierPct": 144.11, "hitCount": 1 },
+            { "name": "Chromatic Splendor - Hit 1", "multiplierPct": 112.73, "hitCount": 1 },
+            { "name": "Chromatic Splendor - Hit 2", "multiplierPct": 112.73, "hitCount": 1 },
+            { "name": "Chromatic Splendor - Final", "multiplierPct": 338.18, "hitCount": 1 }
+          ]
+        }
+      }
+    },
+    "forteCircuit": {
+      "name": "Lethal Repertoire",
+      "attribute": "Attribute.GLACIO",
+      "damageType": "DamageType.SKILL_DMG",
+      "durationSeconds": null,
+      "cooldownSeconds": 22,
+      "moldableCrystalDurationSeconds": 10,
+      "concertoRegen": { "imminentOblivion": 15 },
+      "levels": {
+        "1": {
+          "hits": [
+            { "name": "Imminent Oblivion - Repeated Hits", "multiplierPct": 33.62, "hitCount": 5 },
+            { "name": "Imminent Oblivion - Final", "multiplierPct": 252.11, "hitCount": 1 }
+          ]
+        },
+        "2": {
+          "hits": [
+            { "name": "Imminent Oblivion - Repeated Hits", "multiplierPct": 36.38, "hitCount": 5 },
+            { "name": "Imminent Oblivion - Final", "multiplierPct": 272.78, "hitCount": 1 }
+          ]
+        },
+        "3": {
+          "hits": [
+            { "name": "Imminent Oblivion - Repeated Hits", "multiplierPct": 39.13, "hitCount": 5 },
+            { "name": "Imminent Oblivion - Final", "multiplierPct": 293.45, "hitCount": 1 }
+          ]
+        },
+        "4": {
+          "hits": [
+            { "name": "Imminent Oblivion - Repeated Hits", "multiplierPct": 42.99, "hitCount": 5 },
+            { "name": "Imminent Oblivion - Final", "multiplierPct": 322.39, "hitCount": 1 }
+          ]
+        },
+        "5": {
+          "hits": [
+            { "name": "Imminent Oblivion - Repeated Hits", "multiplierPct": 45.75, "hitCount": 5 },
+            { "name": "Imminent Oblivion - Final", "multiplierPct": 343.07, "hitCount": 1 }
+          ]
+        },
+        "6": {
+          "hits": [
+            { "name": "Imminent Oblivion - Repeated Hits", "multiplierPct": 48.92, "hitCount": 5 },
+            { "name": "Imminent Oblivion - Final", "multiplierPct": 366.84, "hitCount": 1 }
+          ]
+        },
+        "7": {
+          "hits": [
+            { "name": "Imminent Oblivion - Repeated Hits", "multiplierPct": 53.33, "hitCount": 5 },
+            { "name": "Imminent Oblivion - Final", "multiplierPct": 399.92, "hitCount": 1 }
+          ]
+        },
+        "8": {
+          "hits": [
+            { "name": "Imminent Oblivion - Repeated Hits", "multiplierPct": 57.74, "hitCount": 5 },
+            { "name": "Imminent Oblivion - Final", "multiplierPct": 432.99, "hitCount": 1 }
+          ]
+        },
+        "9": {
+          "hits": [
+            { "name": "Imminent Oblivion - Repeated Hits", "multiplierPct": 62.15, "hitCount": 5 },
+            { "name": "Imminent Oblivion - Final", "multiplierPct": 466.07, "hitCount": 1 }
+          ]
+        },
+        "10": {
+          "hits": [
+            { "name": "Imminent Oblivion - Repeated Hits", "multiplierPct": 66.83, "hitCount": 5 },
+            { "name": "Imminent Oblivion - Final", "multiplierPct": 501.21, "hitCount": 1 }
+          ]
+        }
+      }
+    },
+    "introSkill": {
+      "name": "Wintertime Aria",
+      "attribute": "Attribute.GLACIO",
+      "damageType": "DamageType.SKILL_DMG",
+      "durationSeconds": null,
+      "concertoRegen": 10,
+      "levels": {
+        "1": { "hits": [ { "name": "Intro - Shot", "multiplierPct": 90.0, "hitCount": 1 }, { "name": "Intro - Follow-up", "multiplierPct": 30.0, "hitCount": 2 } ] },
+        "2": { "hits": [ { "name": "Intro - Shot", "multiplierPct": 97.38, "hitCount": 1 }, { "name": "Intro - Follow-up", "multiplierPct": 32.46, "hitCount": 2 } ] },
+        "3": { "hits": [ { "name": "Intro - Shot", "multiplierPct": 104.76, "hitCount": 1 }, { "name": "Intro - Follow-up", "multiplierPct": 34.92, "hitCount": 2 } ] },
+        "4": { "hits": [ { "name": "Intro - Shot", "multiplierPct": 115.1, "hitCount": 1 }, { "name": "Intro - Follow-up", "multiplierPct": 38.37, "hitCount": 2 } ] },
+        "5": { "hits": [ { "name": "Intro - Shot", "multiplierPct": 122.48, "hitCount": 1 }, { "name": "Intro - Follow-up", "multiplierPct": 40.83, "hitCount": 2 } ] },
+        "6": { "hits": [ { "name": "Intro - Shot", "multiplierPct": 130.96, "hitCount": 1 }, { "name": "Intro - Follow-up", "multiplierPct": 43.66, "hitCount": 2 } ] },
+        "7": { "hits": [ { "name": "Intro - Shot", "multiplierPct": 142.77, "hitCount": 1 }, { "name": "Intro - Follow-up", "multiplierPct": 47.59, "hitCount": 2 } ] },
+        "8": { "hits": [ { "name": "Intro - Shot", "multiplierPct": 154.58, "hitCount": 1 }, { "name": "Intro - Follow-up", "multiplierPct": 51.53, "hitCount": 2 } ] },
+        "9": { "hits": [ { "name": "Intro - Shot", "multiplierPct": 166.39, "hitCount": 1 }, { "name": "Intro - Follow-up", "multiplierPct": 55.47, "hitCount": 2 } ] },
+        "10": { "hits": [ { "name": "Intro - Shot", "multiplierPct": 178.93, "hitCount": 1 }, { "name": "Intro - Follow-up", "multiplierPct": 59.65, "hitCount": 2 } ] }
+      }
+    },
+    "outroSkill": {
+      "name": "Closing Remark",
+      "attribute": "Attribute.GLACIO",
+      "damageType": "DamageType.SKILL_DMG",
+      "durationSeconds": null,
+      "hits": [
+        { "name": "Outro", "multiplierPct": 794.2, "hitCount": 1, "notes": "Percentuale di ATK. Non ha livelli (tipicamente non upgradabile come i Forte)." }
+      ]
+    },
+    "resonanceLiberation": {
+      "name": "Era of New Wave",
+      "attribute": "Attribute.GLACIO",
+      "damageType": "DamageType.SKILL_DMG",
+      "cooldownSeconds": 25,
+      "resonanceCost": 125,
+      "concertoRegen": { "cast": 20, "deathKnell": 7, "fatalFinale": 10 },
+      "durations": {
+        "deconstructionSeconds": 4,
+        "twilightTangoSeconds": 10
+      },
+      "levels": {
+        "1": {
+          "hits": [
+            { "name": "Era of New Wave (Initial AoE)", "multiplierPct": 202.56, "hitCount": 1, "notes": "Considerato Resonance Skill DMG." },
+            { "name": "Death Knell - Shot", "multiplierPct": 92.37, "hitCount": 1 },
+            { "name": "Death Knell - Crystal Shards", "multiplierPct": 7.3, "hitCount": 4 },
+            { "name": "Fatal Finale (AoE)", "multiplierPct": 324.09, "hitCount": 1 }
+          ]
+        },
+        "2": {
+          "hits": [
+            { "name": "Era of New Wave (Initial AoE)", "multiplierPct": 219.17, "hitCount": 1 },
+            { "name": "Death Knell - Shot", "multiplierPct": 99.94, "hitCount": 1 },
+            { "name": "Death Knell - Crystal Shards", "multiplierPct": 7.89, "hitCount": 4 },
+            { "name": "Fatal Finale (AoE)", "multiplierPct": 350.67, "hitCount": 1 }
+          ]
+        },
+        "3": {
+          "hits": [
+            { "name": "Era of New Wave (Initial AoE)", "multiplierPct": 235.78, "hitCount": 1 },
+            { "name": "Death Knell - Shot", "multiplierPct": 107.52, "hitCount": 1 },
+            { "name": "Death Knell - Crystal Shards", "multiplierPct": 8.49, "hitCount": 4 },
+            { "name": "Fatal Finale (AoE)", "multiplierPct": 377.24, "hitCount": 1 }
+          ]
+        },
+        "4": {
+          "hits": [
+            { "name": "Era of New Wave (Initial AoE)", "multiplierPct": 259.03, "hitCount": 1 },
+            { "name": "Death Knell - Shot", "multiplierPct": 118.12, "hitCount": 1 },
+            { "name": "Death Knell - Crystal Shards", "multiplierPct": 9.33, "hitCount": 4 },
+            { "name": "Fatal Finale (AoE)", "multiplierPct": 414.45, "hitCount": 1 }
+          ]
+        },
+        "5": {
+          "hits": [
+            { "name": "Era of New Wave (Initial AoE)", "multiplierPct": 275.64, "hitCount": 1 },
+            { "name": "Death Knell - Shot", "multiplierPct": 125.7, "hitCount": 1 },
+            { "name": "Death Knell - Crystal Shards", "multiplierPct": 9.93, "hitCount": 4 },
+            { "name": "Fatal Finale (AoE)", "multiplierPct": 441.03, "hitCount": 1 }
+          ]
+        },
+        "6": {
+          "hits": [
+            { "name": "Era of New Wave (Initial AoE)", "multiplierPct": 294.74, "hitCount": 1 },
+            { "name": "Death Knell - Shot", "multiplierPct": 134.41, "hitCount": 1 },
+            { "name": "Death Knell - Crystal Shards", "multiplierPct": 10.62, "hitCount": 4 },
+            { "name": "Fatal Finale (AoE)", "multiplierPct": 471.59, "hitCount": 1 }
+          ]
+        },
+        "7": {
+          "hits": [
+            { "name": "Era of New Wave (Initial AoE)", "multiplierPct": 321.32, "hitCount": 1 },
+            { "name": "Death Knell - Shot", "multiplierPct": 146.52, "hitCount": 1 },
+            { "name": "Death Knell - Crystal Shards", "multiplierPct": 11.57, "hitCount": 4 },
+            { "name": "Fatal Finale (AoE)", "multiplierPct": 514.11, "hitCount": 1 }
+          ]
+        },
+        "8": {
+          "hits": [
+            { "name": "Era of New Wave (Initial AoE)", "multiplierPct": 347.89, "hitCount": 1 },
+            { "name": "Death Knell - Shot", "multiplierPct": 158.64, "hitCount": 1 },
+            { "name": "Death Knell - Crystal Shards", "multiplierPct": 12.53, "hitCount": 4 },
+            { "name": "Fatal Finale (AoE)", "multiplierPct": 556.63, "hitCount": 1 }
+          ]
+        },
+        "9": {
+          "hits": [
+            { "name": "Era of New Wave (Initial AoE)", "multiplierPct": 374.47, "hitCount": 1 },
+            { "name": "Death Knell - Shot", "multiplierPct": 170.76, "hitCount": 1 },
+            { "name": "Death Knell - Crystal Shards", "multiplierPct": 13.49, "hitCount": 4 },
+            { "name": "Fatal Finale (AoE)", "multiplierPct": 599.15, "hitCount": 1 }
+          ]
+        },
+        "10": {
+          "hits": [
+            { "name": "Era of New Wave (Initial AoE)", "multiplierPct": 402.71, "hitCount": 1 },
+            { "name": "Death Knell - Shot", "multiplierPct": 183.64, "hitCount": 1 },
+            { "name": "Death Knell - Crystal Shards", "multiplierPct": 14.5, "hitCount": 4 },
+            { "name": "Fatal Finale (AoE)", "multiplierPct": 644.33, "hitCount": 1 }
+          ]
+        }
+      }
+    }
+  }
+}

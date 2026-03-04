@@ -1,0 +1,25 @@
+{
+  "id": "carlotta",
+  "resources": [
+    { "resource_id": "moldable_crystals", "max": 6, "start": 0 },
+    { "resource_id": "substance", "max": 120, "start": 0 },
+    { "resource_id": "meta_vectors", "max": 4, "start": 0 }
+  ],
+  "states": [
+    { "state_id": "twilight_tango" },
+    { "state_id": "final_bow" },
+    { "state_id": "deconstruction_debuff" }
+  ],
+  "rules": [
+    {
+      "id": "no_resource_gain_during_tango",
+      "when": { "state_active": "twilight_tango" },
+      "effect": { "block_resource_gain": ["moldable_crystals", "substance"] }
+    },
+    {
+      "id": "final_bow_when_substance_full",
+      "when": { "resource_at_least": { "resource_id": "substance", "value": 120 } },
+      "effect": { "set_state": { "state_id": "final_bow", "enabled": true } }
+    }
+  ]
+}

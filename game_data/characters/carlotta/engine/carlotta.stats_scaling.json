@@ -1,0 +1,21 @@
+{
+  "id": "carlotta",
+  "source": "wutheringwaves.fandom.com/wiki/Carlotta/Combat",
+  "breakpoints": [
+    { "ascension_phase": 0, "level": 1,  "cap": 20, "base_hp": 996.0,   "base_atk": 37.0,   "base_def": 98.0 },
+    { "ascension_phase": 0, "level": 20, "cap": 20, "base_hp": 2589.6,  "base_atk": 96.2,   "base_def": 250.88 },
+    { "ascension_phase": 1, "level": 20, "cap": 40, "base_hp": 3254.93, "base_atk": 123.21, "base_def": 314.58 },
+    { "ascension_phase": 1, "level": 40, "cap": 40, "base_hp": 4932.69, "base_atk": 185.0,  "base_def": 476.28 },
+    { "ascension_phase": 2, "level": 40, "cap": 50, "base_hp": 5587.56, "base_atk": 213.86, "base_def": 539.98 },
+    { "ascension_phase": 2, "level": 50, "cap": 50, "base_hp": 6434.16, "base_atk": 244.57, "base_def": 621.32 },
+    { "ascension_phase": 3, "level": 50, "cap": 60, "base_hp": 7101.48, "base_atk": 273.06, "base_def": 684.04 },
+    { "ascension_phase": 3, "level": 60, "cap": 60, "base_hp": 7938.12, "base_atk": 304.14, "base_def": 764.4 },
+    { "ascension_phase": 4, "level": 60, "cap": 70, "base_hp": 8603.45, "base_atk": 330.78, "base_def": 828.39 },
+    { "ascension_phase": 4, "level": 70, "cap": 70, "base_hp": 9443.87, "base_atk": 363.71, "base_def": 909.56 },
+    { "ascension_phase": 5, "level": 70, "cap": 80, "base_hp": 10107.41,"base_atk": 382.21, "base_def": 973.11 },
+    { "ascension_phase": 5, "level": 80, "cap": 80, "base_hp": 10946.04,"base_atk": 413.17, "base_def": 1053.5 },
+    { "ascension_phase": 6, "level": 80, "cap": 90, "base_hp": 11611.19,"base_atk": 431.67, "base_def": 1117.05 },
+    { "ascension_phase": 6, "level": 90, "cap": 90, "base_hp": 12450.0, "base_atk": 462.5,  "base_def": 1197.76 }
+  ],
+  "interpolation": { "mode": "linear_between_breakpoints_same_phase" }
+}

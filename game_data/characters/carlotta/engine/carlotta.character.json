@@ -1,0 +1,10 @@
+{
+  "id": "carlotta",
+  "name": "Carlotta",
+  "attribute": "glacio",
+  "scaling_stat": "atk",
+  "defaults": {
+    "damage_type": "skill_dmg",
+    "attribute": "glacio"
+  }
+}

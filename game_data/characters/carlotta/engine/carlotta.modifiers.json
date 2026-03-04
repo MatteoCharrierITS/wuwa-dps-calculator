@@ -1,0 +1,24 @@
+{
+  "id": "carlotta",
+  "modifiers": [
+    {
+      "id": "final_bow_mv_mult",
+      "description": "Final Bow: +80% DMG Multiplier on Era/Death Knell/Fatal Finale",
+      "applies_to": "mv_multiplier",
+      "value": 1.8,
+      "condition": {
+        "attacker_state_active": "final_bow",
+        "event_tags_any_of": ["ERA_OF_NEW_WAVE", "DEATH_KNELL", "FATAL_FINALE"]
+      }
+    },
+    {
+      "id": "deconstruction_def_ignore",
+      "description": "Deconstruction Debuff: ignore 18% of target DEF",
+      "applies_to": "def_ignore_add",
+      "value": 0.18,
+      "condition": {
+        "attacker_state_active": "deconstruction_debuff"
+      }
+    }
+  ]
+}
